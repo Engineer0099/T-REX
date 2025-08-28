@@ -125,6 +125,7 @@ class ProductsManager {
         this.noProducts.style.display = 'none';
         
         const productsToShow = this.filteredProducts.slice(0, this.currentPage * this.productsPerPage);
+
         
         this.productsGrid.innerHTML = productsToShow.map(product => 
             this.createProductCard(product)
@@ -449,7 +450,8 @@ class ProductsManager {
             utils.showLoading(submitBtn, true);
 
             // Upload images
-            const imageUrls = await this.uploadProductImages(images);
+            // const imageUrls = await this.uploadProductImages(images);
+            const imageUrls = ['https://via.placeholder.com/300', 'https://via.placeholder.com/300'];
 
             // Create product document
             const productData = {
@@ -470,7 +472,7 @@ class ProductsManager {
                 condition: 'new' // Default condition
             };
 
-            const docRef = await db.collection(COLLECTIONS.PRODUCTS).add(productData);
+            await db.collection(COLLECTIONS.PRODUCTS).add(productData);
             
             // Update seller stats
             await db.collection(COLLECTIONS.USERS).doc(authManager.currentUser.uid).update({

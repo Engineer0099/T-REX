@@ -221,7 +221,7 @@ export class AuthManager {
                 email: email,
                 displayName: name,
                 photoURL: '',
-                role: USER_ROLES.SELLER,
+                role: USER_ROLES.BUYER,
                 userId: utils.generateUserId(),
                 createdAt: firebase.firestore.FieldValue.serverTimestamp(),
                 updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
@@ -233,7 +233,7 @@ export class AuthManager {
                     bio: ''
                 },
                 sellerInfo: {
-                    status: SELLER_STATUS.APPROVED,
+                    status: SELLER_STATUS.PENDING,
                     businessName: '',
                     businessType: '',
                     businessDescription: '',

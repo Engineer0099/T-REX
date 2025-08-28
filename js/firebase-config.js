@@ -1,13 +1,12 @@
 // Firebase Configuration
-const firebaseConfig = { 
-    apiKey: "AIzaSyDveJUDC3aVtGE56RBUlIaYABDz-WTlpKU",
-    authDomain: "chat-c6846.firebaseapp.com",
-    databaseURL: "https://chat-c6846-default-rtdb.firebaseio.com",
-    projectId: "chat-c6846",
-    storageBucket: "chat-c6846.firebasestorage.app",
-    messagingSenderId: "676282167142",
-    appId: "1:676282167142:web:1b9f69f74f96e9f70a22a7",
-    measurementId: "G-S2SL8SM9QG"// additional
+const firebaseConfig = {
+    apiKey: "AIzaSyD7pD3DhPJU6qgU4in5i1MsH1_oTPfoWa4",
+    authDomain: "tz-marketplace.firebaseapp.com",
+    projectId: "tz-marketplace",
+    storageBucket: "tz-marketplace.firebasestorage.app",
+    messagingSenderId: "351423943712",
+    appId: "1:351423943712:web:67e7d7db1ebe10ddff9845",
+    measurementId: "G-EZBN78E8JK"
 };
 
 
