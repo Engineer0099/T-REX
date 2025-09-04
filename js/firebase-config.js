@@ -52,7 +52,7 @@ export const ORDER_STATUS = {
 };
 
 // Tanzania regions
-const TANZANIA_REGIONS = [
+export const TANZANIA_REGIONS = [
     { value: 'dar-es-salaam', label: 'Dar es Salaam' },
     { value: 'arusha', label: 'Arusha' },
     { value: 'mwanza', label: 'Mwanza' },
@@ -82,7 +82,7 @@ const TANZANIA_REGIONS = [
 ];
 
 // Product categories
-const PRODUCT_CATEGORIES = [
+export const PRODUCT_CATEGORIES = [
     { value: 'electronics', label: 'Electronics', icon: 'fas fa-laptop' },
     { value: 'fashion', label: 'Fashion & Clothing', icon: 'fas fa-tshirt' },
     { value: 'home', label: 'Home & Garden', icon: 'fas fa-home' },
@@ -117,6 +117,7 @@ export const utils = {
 
     // Format date
     formatDate: (date) => {
+        if (!date) return "Unknown date";
         return new Intl.DateTimeFormat('en-TZ', {
             year: 'numeric',
             month: 'short',

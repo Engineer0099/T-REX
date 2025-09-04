@@ -1,10 +1,10 @@
-import {db , utils} from "./firebase-config.js";
+import {db , utils, COLLECTIONS, SELLER_STATUS} from "./firebase-config.js";
 import { authManager } from "./auth.js";
 
 
 // Seller Registration and Management System for Tanzania Marketplace
 
-class SellerManager {
+export class SellerManager {
     constructor() {
         this.sellerModal = document.getElementById('sellerModal');
         this.sellerForm = document.getElementById('sellerForm');
@@ -108,7 +108,7 @@ class SellerManager {
                             <strong>Business Type:</strong> ${sellerInfo.businessType}
                         </div>
                         <div class="detail-row">
-                            <strong>Applied:</strong> ${utils.formatDate(sellerInfo.appliedAt.toDate())}
+                            <strong>Applied:</strong> ${utils.formatDate(sellerInfo?.appliedAt?.toDate?.())}
                         </div>
                     </div>
                 `;
@@ -682,7 +682,7 @@ class SellerManager {
                     <div class="order-row">
                         <div class="order-info">
                             <div class="order-id">#${order.orderId}</div>
-                            <div class="order-date">${utils.formatDate(order.createdAt.toDate())}</div>
+                            <div class="order-date">${utils.formatDate(order?.createdAt?.toDate?.())}</div>
                         </div>
                         <div class="order-customer">
                             <div class="customer-name">${order.customerName}</div>
@@ -738,7 +738,7 @@ class SellerManager {
                 
                 <div class="form-group">
                     <label>Member Since</label>
-                    <input type="text" value="${utils.formatDate(user.createdAt.toDate())}" readonly>
+                    <input type="text" value="${utils.formatDate(user?.createdAt?.toDate?.())}" readonly>
                 </div>
             </div>
         `;
@@ -1095,6 +1095,7 @@ let sellerManager;
 
 document.addEventListener('DOMContentLoaded', () => {
     sellerManager = new SellerManager();
+    window.sellerManager = sellerManager;
 });
 
 console.log('Seller registration and management system loaded successfully');

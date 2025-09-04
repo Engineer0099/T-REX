@@ -13,7 +13,7 @@
     <header class="navbar">
         <div class="nav-container">
             <div class="nav-brand">
-                <h1><i class="fas fa-store"></i> TZ Marketplace</h1>
+                <h1><i class="fas fa-store"></i> T-Rex</h1>
             </div>
             
             <div class="nav-search">
@@ -32,7 +32,7 @@
                     <i class="fas fa-user"></i>
                     <span>Login</span>
                 </button>
-                <button class="nav-btn primary" id="sellBtn" style="display: block;">
+                <button class="nav-btn primary" id="sellBtn" style="display: none;">
                     <i class="fas fa-plus"></i>
                     <span>Sell</span>
                 </button>
@@ -67,8 +67,12 @@
     <main class="main-content">
         <!-- Filters Section -->
         <section class="filters-section">
+            <div class="showFilters" id="showFilters">
+                <i class="fas fa-filter"></i>
+                Filter
+            </div>
             <div class="container">
-                <div class="filters-container">
+                <div class="filters-container" style="display: none;" id="filtersContainer">
                     <div class="filter-group">
                         <label for="regionFilter">Region:</label>
                         <select id="regionFilter">
@@ -437,7 +441,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h4>TZ Marketplace</h4>
+                    <h4>T-Rex Marketplace</h4>
                     <p>Tanzania's premier online marketplace for buying and selling products across all regions.</p>
                 </div>
                 
@@ -473,7 +477,7 @@
             </div>
             
             <div class="footer-bottom">
-                <p>&copy; 2024 TZ Marketplace. All rights reserved.</p>
+                <p>&copy; 2024 T-Rex Marketplace. All rights reserved.</p>
             </div>
         </div>
     </footer>

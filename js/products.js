@@ -1,5 +1,5 @@
 // import { db, storage} from "./firebase-config.js";
-import { db, storage, utils, COLLECTIONS} from "./firebase-config.js";
+import { appState, db, utils, COLLECTIONS, TANZANIA_REGIONS, PRODUCT_CATEGORIES} from "./firebase-config.js";
 import { authManager } from "./auth.js";
 import { cartManager } from "./cart.js";
 
@@ -18,6 +18,43 @@ class ProductsManager {
         this.noProducts = document.getElementById('noProducts');
         this.addProductModal = document.getElementById('addProductModal');
         this.productModal = document.getElementById('productModal');
+        this.showFiltersBtn = document.getElementById('showFilters');
+        this.filtersContainer = document.querySelector('.filters-container');
+
+        // Toggle filters visibility on small screens
+        this.showFiltersBtn.addEventListener('click', () => {
+            if (this.filtersContainer.style.display === 'none' || !this.filtersContainer.style.display) {
+                this.filtersContainer.style.display = 'grid';
+            } else {
+                this.filtersContainer.style.display = 'none';
+            }
+        });
+
+         // Close filters when clicking outside
+         document.addEventListener('click', (e) => {
+            if (!this.filtersContainer.contains(e.target) && e.target !== this.showFiltersBtn) {
+                if (window.innerWidth < 768) { // Only for small screens
+                    this.filtersContainer.style.display = 'none';
+                }
+            }
+        });
+
+         // Adjust filters display on window resize
+         window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                this.filtersContainer.style.display = 'grid';
+            } else {
+                this.filtersContainer.style.display = 'none';
+            }
+        });
+
+         // Initial display setting based on screen size
+         if (window.innerWidth >= 768) {
+            this.filtersContainer.style.display = 'grid';
+        } else {
+            this.filtersContainer.style.display = 'none';
+        }
+         
         
         this.initializeEventListeners();
         this.loadProducts();
@@ -200,7 +237,7 @@ class ProductsManager {
                 <div class="carousel-container" style="transform: translateX(0%)">
                     ${images.map(image => `
                         <div class="carousel-slide">
-                            <img src="${image}" alt="Product image">
+                            <img src="${image}" class="images" alt="Product image">
                         </div>
                     `).join('')}
                 </div>
@@ -450,8 +487,8 @@ class ProductsManager {
             utils.showLoading(submitBtn, true);
 
             // Upload images
-            // const imageUrls = await this.uploadProductImages(images);
-            const imageUrls = ['https://via.placeholder.com/300', 'https://via.placeholder.com/300'];
+            const imageUrls = await this.uploadProductImages(images);
+            // const imageUrls = ['https://via.placeholder.com/300', 'https://via.placeholder.com/300'];
 
             // Create product document
             const productData = {
@@ -493,20 +530,29 @@ class ProductsManager {
     }
 
     async uploadProductImages(files) {
-        const imageUrls = [];
-        
-        for (let i = 0; i < files.length; i++) {
-            const file = files[i];
-            const fileName = `products/${Date.now()}_${i}_${file.name}`;
-            const storageRef = storage.ref().child(fileName);
-            
-            const snapshot = await storageRef.put(file);
-            const downloadURL = await snapshot.ref.getDownloadURL();
-            imageUrls.push(downloadURL);
-        }
-        
-        return imageUrls;
-    }
+  try {
+    const fileArray = Array.from(files);
+    const uploadPromises = fileArray.map(file => 
+      storage.createFile(
+        '68b30820001b59cdc7d7', // your bucket ID
+        file,
+        ['*'], // read permissions (everyone)
+        ['*']  // write permissions (everyone)
+      )
+    );
+
+    const uploadedFiles = await Promise.all(uploadPromises);
+    
+    // Each file object contains $id and $permissions; you can get URL via storage.getFileView
+    const urls = uploadedFiles.map(f => storage.getFileView('68b30b4a00050af2f607', f.$id));
+    return urls;
+    
+  } catch (error) {
+    console.error("Error uploading images:", error);
+    throw error;
+  }
+}
+
 
     validateProductForm(title, description, price, category, region, images) {
         if (!title || title.length < 3) {
@@ -650,6 +696,13 @@ const productDetailStyles = `
     .product-detail-images {
         position: sticky;
         top: 0;
+        align-self: start;
+        max-width: 100%;
+        border-radius: 0.5rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        background-color: #fff;
+        
     }
 
     .product-detail-info {
@@ -754,6 +807,7 @@ export let productsManager;
 
 document.addEventListener('DOMContentLoaded', () => {
     productsManager = new ProductsManager();
+    window.productsManager = productsManager;
 });
 
 console.log('Products management system loaded successfully');

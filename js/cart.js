@@ -1,10 +1,10 @@
-import {db , utils, appState, updateCartCount} from "./firebase-config.js";
+import {db , utils, appState, updateCartCount, COLLECTIONS, TANZANIA_REGIONS, ORDER_STATUS} from "./firebase-config.js";
 import { authManager } from "./auth.js";
 
 
 // Shopping Cart and Ordering System for Tanzania Marketplace
 
-class CartManager {
+export class CartManager {
     constructor() {
         this.cartModal = document.getElementById('cartModal');
         this.cartItems = document.getElementById('cartItems');
@@ -858,6 +858,7 @@ export let cartManager;
 
 document.addEventListener('DOMContentLoaded', () => {
     cartManager = new CartManager();
+    window.cartManager = cartManager;
 });
 
 console.log('Shopping cart and ordering system loaded successfully');

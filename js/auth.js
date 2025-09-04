@@ -1,5 +1,4 @@
-import {auth, db, utils, appState, saveCart, COLLECTIONS, USER_ROLES, SELLER_STATUS} from "./firebase-config.js";
-
+import {auth, db, utils, appState, saveCart, updateCartCount, COLLECTIONS, USER_ROLES, SELLER_STATUS} from "./firebase-config.js";
 
 // Authentication System for Tanzania Marketplace
 
@@ -380,7 +379,7 @@ export class AuthManager {
 
         // Update login button
         this.loginBtn.innerHTML = `
-            <img src="${this.currentUser.photoURL || 'https://via.placeholder.com/32x32?text=👤'}" 
+            <img src="${this.currentUser.photoURL || '../images/user-default.png'}" 
                  alt="Profile" class="seller-avatar" style="width: 24px; height: 24px;">
             <span>${this.currentUser.displayName || 'Profile'}</span>
         `;
@@ -438,7 +437,7 @@ export class AuthManager {
         userMenu.innerHTML = `
             <div class="user-menu-content">
                 <div class="user-menu-header">
-                    <img src="${this.currentUser.photoURL || 'https://via.placeholder.com/40x40?text=👤'}" 
+                    <img src="${this.currentUser.photoURL || '../images/user-default.png'}" 
                          alt="Profile" class="user-avatar">
                     <div class="user-info">
                         <div class="user-name">${this.currentUser.displayName}</div>
@@ -514,10 +513,13 @@ export class AuthManager {
         }
     }
 
+
+    
     showProfile() {
         // Implementation for profile modal
         console.log('Show profile modal');
         utils.showNotification('Profile feature coming soon!', 'info');
+        this.profileModal();
     }
 
     showOrders() {
@@ -536,6 +538,42 @@ export class AuthManager {
         // Implementation for settings modal
         console.log('Show settings modal');
         utils.showNotification('Settings feature coming soon!', 'info');
+    }
+
+    // Profile modal
+    profileModal() {
+        // Create and show profile modal
+        let existingModal = document.getElementById('profileModal');
+        if (existingModal) {
+            existingModal.style.display = 'block';
+            return;
+        }
+
+        const modal = document.createElement('div');
+        modal.id = 'profileModal';
+        modal.className = 'modal';
+        modal.innerHTML = `
+            <div class="modal-content">
+                <span class="close" id="closeProfileModal">&times;</span>
+                <h2>My Profile</h2>
+                <p>Profile details and edit options will go here.</p>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        this.profileModal = modal;
+        document.getElementById('closeProfileModal').addEventListener('click', () => {
+            this.profileModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside content
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        modal.style.display = 'block';
+        
     }
 
     // Helper methods
@@ -577,7 +615,7 @@ export class AuthManager {
 // User menu styles
 const userMenuStyles = `
     .user-menu {
-        background: white;
+        background: #1e3a8a;
         border-radius: 12px;
         box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
         min-width: 280px;
@@ -673,6 +711,7 @@ export let authManager;
 
 document.addEventListener('DOMContentLoaded', () => {
     authManager = new AuthManager();
+    window.authManager = authManager;
 });
 
 console.log('Authentication system loaded successfully');
